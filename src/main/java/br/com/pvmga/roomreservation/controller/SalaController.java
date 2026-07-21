@@ -58,4 +58,80 @@ public class SalaController {
                 .status(HttpStatus.CREATED)
                 .body(SalaResponse.from(novaSala));
     }
+
+    @GetMapping("/disponiveis")
+    public ResponseEntity<List<SalaResponse>> buscarDisponiveis(
+            @RequestParam Integer capacidadeMinima,
+            @RequestParam(required = false) Integer capacidadeMaxima
+    ) {
+        List<Sala> salas;
+
+        if (capacidadeMaxima == null) {
+            salas = salaService.buscarSalasDisponiveisPorCapacidade(
+                    capacidadeMinima
+            );
+        } else {
+            salas = salaService.buscarSalasDisponiveisPorIntervaloDeCapacidade(
+                    capacidadeMinima,
+                    capacidadeMaxima
+            );
+        }
+
+        List<SalaResponse> response = salas.stream()
+                .map(SalaResponse::from)
+                .toList();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/busca")
+    public ResponseEntity<SalaResponse> buscarPorNome(
+            @RequestParam String nome
+    ) {
+        Sala sala = salaService.buscarPorNome(nome);
+
+        if (sala == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(SalaResponse.from(sala));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<SalaResponse> alterar(
+            @PathVariable Long id,
+            @RequestBody SalaRequest request
+    ) {
+        Sala salaAlterada = salaService.alterarSala(
+                id,
+                request.nome(),
+                request.capacidade()
+        );
+
+        return ResponseEntity.ok(
+                SalaResponse.from(salaAlterada)
+        );
+    }
+
+    @PatchMapping("/{id}/desativar")
+    public ResponseEntity<SalaResponse> desativar(
+            @PathVariable Long id
+    ) {
+        Sala salaDesativada = salaService.desativarSala(id);
+
+        return ResponseEntity.ok(
+                SalaResponse.from(salaDesativada)
+        );
+    }
+
+    @PatchMapping("/{id}/reativar")
+    public ResponseEntity<SalaResponse> reativar(
+            @PathVariable Long id
+    ) {
+        Sala salaReativada = salaService.reativarSala(id);
+
+        return ResponseEntity.ok(
+                SalaResponse.from(salaReativada)
+        );
+    }
 }
