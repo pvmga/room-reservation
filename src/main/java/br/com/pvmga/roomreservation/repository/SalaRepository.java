@@ -2,11 +2,13 @@ package br.com.pvmga.roomreservation.repository;
 
 import br.com.pvmga.roomreservation.domain.Sala;
 import br.com.pvmga.roomreservation.repository.filter.SalaFiltro;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+@Repository
 public class SalaRepository {
 
     private Long proximoId = 1L;

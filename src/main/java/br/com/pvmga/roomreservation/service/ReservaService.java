@@ -6,10 +6,12 @@ import br.com.pvmga.roomreservation.domain.Usuario;
 import br.com.pvmga.roomreservation.repository.ReservaRepository;
 import br.com.pvmga.roomreservation.repository.SalaRepository;
 import br.com.pvmga.roomreservation.repository.UsuarioRepository;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Service
 public class ReservaService {
 
     private final SalaRepository salaRepository;

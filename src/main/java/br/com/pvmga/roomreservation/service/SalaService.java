@@ -3,9 +3,11 @@ package br.com.pvmga.roomreservation.service;
 import br.com.pvmga.roomreservation.domain.Sala;
 import br.com.pvmga.roomreservation.repository.SalaRepository;
 import br.com.pvmga.roomreservation.repository.filter.SalaFiltro;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class SalaService {
 
     private final SalaRepository salaRepository;

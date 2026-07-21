@@ -1,10 +1,12 @@
 package br.com.pvmga.roomreservation.repository;
 
 import br.com.pvmga.roomreservation.domain.Usuario;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class UsuarioRepository {
 
     private Long proximoId = 1L;

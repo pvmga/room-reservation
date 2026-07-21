@@ -2,9 +2,11 @@ package br.com.pvmga.roomreservation.service;
 
 import br.com.pvmga.roomreservation.domain.Usuario;
 import br.com.pvmga.roomreservation.repository.UsuarioRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;

@@ -2,11 +2,13 @@ package br.com.pvmga.roomreservation.repository;
 
 import br.com.pvmga.roomreservation.domain.Reserva;
 import br.com.pvmga.roomreservation.domain.ReservaStatus;
+import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class ReservaRepository {
 
     private final List<Reserva> reservas = new ArrayList<>();
