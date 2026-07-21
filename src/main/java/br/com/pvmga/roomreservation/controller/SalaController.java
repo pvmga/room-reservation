@@ -49,12 +49,10 @@ public class SalaController {
     public ResponseEntity<SalaResponse> cadastrar(
             @RequestBody SalaRequest request
     ) {
-        Sala sala = new Sala(
+        Sala novaSala = salaService.cadastrarSala(
                 request.nome(),
                 request.capacidade()
         );
-
-        Sala novaSala = salaService.cadastrarSala(sala);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)

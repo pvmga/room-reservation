@@ -16,8 +16,11 @@ public class SalaService {
         this.salaRepository = salaRepository;
     }
 
-    public Sala cadastrarSala(Sala sala) {
-        Sala salaExistente = salaRepository.buscarPorNome(sala.getNome());
+    public Sala cadastrarSala(
+            String nome,
+            Integer capacidade
+    ) {
+        Sala salaExistente = salaRepository.buscarPorNome(nome);
 
         if (salaExistente != null) {
             throw new IllegalArgumentException(
@@ -25,7 +28,12 @@ public class SalaService {
             );
         }
 
-        return salaRepository.salvar(sala);
+        Sala novaSala = new Sala(
+                nome,
+                capacidade
+        );
+
+        return salaRepository.salvar(novaSala);
     }
 
     public List<Sala> listarSalas() {
