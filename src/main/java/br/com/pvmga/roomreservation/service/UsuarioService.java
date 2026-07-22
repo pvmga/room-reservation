@@ -21,14 +21,21 @@ public class UsuarioService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public Usuario cadastrarUsuario(Usuario usuario) {
-        if (usuario == null) {
-            throw new IllegalArgumentException("O usuário é obrigatório.");
-        }
+    public Usuario cadastrarUsuario(
+            String nome,
+            String email
+    ) {
+        String nomeNormalizado = Usuario.normalizarNome(nome);
+        String emailNormalizado = Usuario.normalizarEmail(email);
 
-        validarEmailDuplicado(usuario.getEmail(), null);
+        validarEmailDuplicado(emailNormalizado, null);
 
-        return usuarioRepository.salvar(usuario);
+        Usuario usuarioNovo = new Usuario(
+                nomeNormalizado,
+                emailNormalizado
+        );
+
+        return usuarioRepository.salvar(usuarioNovo);
     }
 
     public List<Usuario> listarUsuarios() {
@@ -69,10 +76,15 @@ public class UsuarioService {
     ) {
         Usuario usuario = buscarPorId(id);
 
+        String nomeNormalizado = Usuario.normalizarNome(nome);
         String emailNormalizado = Usuario.normalizarEmail(email);
+
         validarEmailDuplicado(emailNormalizado, id);
 
-        usuario.alterarDados(nome, email);
+        usuario.alterarDados(
+                nomeNormalizado,
+                emailNormalizado
+        );
 
         return usuario;
     }
